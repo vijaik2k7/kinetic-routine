@@ -4,9 +4,15 @@ import react from '@vitejs/plugin-react';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/kinetic-routine/',
+  base: process.env.VITE_BASE_URL || '/kinetic-routine/',
   build: {
     outDir: 'docs',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ['three'],
+        },
+      },
+    },
   },
 });
-

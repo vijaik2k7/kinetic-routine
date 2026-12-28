@@ -42,6 +42,15 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

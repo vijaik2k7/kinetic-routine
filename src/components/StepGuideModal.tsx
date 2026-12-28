@@ -3,12 +3,14 @@ import { ExerciseStep } from '../data/workouts';
 
 interface StepGuideModalProps {
   exerciseName: string;
-  imageName: string;
+  imageFolder: string;
   steps: ExerciseStep[];
   onClose: () => void;
 }
 
-export default function StepGuideModal({ exerciseName, imageName, steps, onClose }: StepGuideModalProps) {
+export default function StepGuideModal({ exerciseName, imageFolder, steps, onClose }: StepGuideModalProps) {
+  const baseUrl = (import.meta as any).env.BASE_URL || '/';
+
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
       <div 
@@ -33,13 +35,28 @@ export default function StepGuideModal({ exerciseName, imageName, steps, onClose
           </button>
         </div>
 
-        {/* Hero image preview in modal */}
-        <div className="w-full h-36 bg-[var(--bg-card)] overflow-hidden flex-shrink-0 relative">
-          <img 
-            src={`${(import.meta as any).env.BASE_URL}exercises/${imageName}`} 
-            alt={exerciseName}
-            className="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal opacity-90"
-          />
+        {/* Start & Finish factual photos side-by-side */}
+        <div className="w-full h-40 bg-[var(--bg-card)] overflow-hidden flex-shrink-0 grid grid-cols-2 gap-0.5 border-b border-[var(--border-subtle)]">
+          <div className="relative h-full overflow-hidden">
+            <img 
+              src={`${baseUrl}exercises/${imageFolder}/0.jpg`} 
+              alt={`${exerciseName} start`}
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-mono bg-black/65 text-white">
+              01 · Start
+            </span>
+          </div>
+          <div className="relative h-full overflow-hidden">
+            <img 
+              src={`${baseUrl}exercises/${imageFolder}/1.jpg`} 
+              alt={`${exerciseName} finish`}
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent)] text-white">
+              02 · Peak / End
+            </span>
+          </div>
         </div>
 
         {/* Steps List */}
